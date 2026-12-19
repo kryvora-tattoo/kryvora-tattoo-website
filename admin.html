@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>KRYVORA | Admin Dashboard</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#eee;font-family:Arial,sans-serif;padding:20px}
+.wrap{max-width:850px;margin:auto}
+h1{color:#d71935;letter-spacing:3px}
+h2{font-size:18px;color:#e32643}
+p{color:#aaa}
+.card{background:#171717;border:1px solid #333;border-radius:12px;padding:20px;margin:18px 0}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 14px;background:#242424;color:white;border:1px solid #444;border-radius:7px;font-size:15px}
+button{background:#c91532;color:white;border:0;padding:13px 18px;border-radius:7px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#444}
+.danger{background:#8b1728}
+.item{border-top:1px solid #333;padding:15px 0;display:flex;gap:14px;align-items:center}
+.item img{width:95px;height:95px;object-fit:cover;border-radius:7px}
+.item-info{flex:1;min-width:0}
+.item-info p{font-size:13px}
+.small{font-size:12px;color:#aaa}
+#dashboard{display:none}
+#message{color:#e32643;white-space:pre-wrap}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<h1>KRYVORA</h1>
+<p>THE ART OF IDENTITY · ADMIN DASHBOARD</p>
+
+<div class="card" id="loginBox">
+<h2>Admin Login</h2>
+<form id="loginForm">
+<label>Email</label>
+<input id="email" type="email" required autocomplete="username">
+<label>Password</label>
+<input id="password" type="password" required autocomplete="current-password">
+<button type="submit" id="loginBtn">LOGIN</button>
+</form>
+</div>
+
+<div id="dashboard">
+<div class="card">
+<div class="actions" style="justify-content:space-between;align-items:center">
+<h2>Portfolio Manager</h2>
+<button class="secondary" id="logoutBtn">LOG OUT</button>
+</div>
+<p>Upload actual KRYVORA tattoo works to your portfolio.</p>
+
+<form id="uploadForm">
+<label>Tattoo photo</label>
+<input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+
+<label>Design name</label>
+<input id="title" type="text" placeholder="e.g. The Silent Oath" required>
+
+<label>Style / Category</label>
+<select id="category" required>
+<option value="">Select style</option>
+<option>Realism</option>
+<option>Blackwork</option>
+<option>Japanese / Irezumi</option>
+<option>Ornamental</option>
+<option>Micro-realism</option>
+<option>Cybersigilism</option>
+<option>Color realism</option>
+<option>Other</option>
+</select>
+
+<label>Meaning / Story (optional)</label>
+<textarea id="meaning" rows="3" placeholder="The story behind this tattoo..."></textarea>
+
+<button type="submit" id="uploadBtn">UPLOAD TO PORTFOLIO</button>
+</form>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h2>Portfolio Photos</h2>
+<p class="small">Publish or unpublish a photo, or remove its portfolio entry.</p>
+<div id="portfolioList">Loading...</div>
+</div>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAwqljXHcczO7MNoTEBALOMUJbXtcWZhg8",
+  authDomain: "kryvora-bdf56.firebaseapp.com",
+  projectId: "kryvora-bdf56",
+  storageBucket: "kryvora-bdf56.firebasestorage.app",
+  messagingSenderId: "747516081612",
+  appId: "1:747516081612:web:0fc319a4d22ded48ab1969"
+};
+
+const ADMIN_UID = "2qHv44NXD1Ni456FP8Mib5qP3Y43";
+const CLOUDINARY_NAME = "jaahqcgg";
+const CLOUDINARY_PRESET = "kryvora_gallery_upload";
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const loginBox = document.getElementById("loginBox");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+
+function showMessage(text){
+  message.textContent = text;
+}
+
+auth.onAuthStateChanged(async user => {
+  if(user && user.uid === ADMIN_UID){
+    loginBox.style.display = "none";
+    dashboard.style.display = "block";
+    loadPortfolio();
+  }else{
+    dashboard.style.display = "none";
+    loginBox.style.display = "block";
+    if(user) await auth.signOut();
+  }
+});
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = document.getElementById("loginBtn");
+  btn.disabled = true;
+
+  try{
+    await auth.signInWithEmailAndPassword(
+      document.getElementById("email").value.trim(),
+      document.getElementById("password").value
+    );
+  }catch(error){
+    alert("Login failed: " + error.message);
+  }
+
+  btn.disabled = false;
+});
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  auth.signOut();
+});
+
+document.getElementById("uploadForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if(!auth.currentUser || auth.currentUser.uid !== ADMIN_UID){
+    showMessage("Admin access required.");
+    return;
+  }
+
+  const file = document.getElementById("photo").files[0];
+  const title = document.getElementById("title").value.trim();
+  const category = document.getElementById("category").value;
+  const meaning = document.getElementById("meaning").value.trim();
+  const btn = document.getElementById("uploadBtn");
+
+  if(!file) return;
+
+  if(file.size > 10 * 1024 * 1024){
+    showMessage("Maximum photo size is 10MB.");
+    return;
+  }
+
+  btn.disabled = true;
+  showMessage("Uploading photo... Please wait.");
+
+  try{
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", CLOUDINARY_PRESET);
+
+    const response = await fetch(
+      `https://api.cloudinary.com/v1_1/${CLOUDINARY_NAME}/image/upload`,
+      {method:"POST",body:formData}
+    );
+
+    const uploaded = await response.json();
+
+    if(!response.ok || !uploaded.secure_url){
+      throw new Error(uploaded.error?.message || "Cloudinary upload failed.");
+    }
+
+    await db.collection("portfolio").add({
+      title,
+      category,
+      meaning,
+      imageUrl: uploaded.secure_url,
+      publicId: uploaded.public_id,
+      published: false,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    showMessage("Photo uploaded successfully! Publish it below when ready.");
+    document.getElementById("uploadForm").reset();
+    loadPortfolio();
+
+  }catch(error){
+    showMessage("Error: " + error.message);
+  }
+
+  btn.disabled = false;
+});
+
+async function loadPortfolio(){
+  const list = document.getElementById("portfolioList");
+  list.textContent = "Loading...";
+
+  try{
+    const snapshot = await db.collection("portfolio").get();
+
+    if(snapshot.empty){
+      list.textContent = "No portfolio photos uploaded yet.";
+      return;
+    }
+
+    list.innerHTML = "";
+
+    const docs = snapshot.docs.sort((a,b) => {
+      const at = a.data().createdAt?.toMillis?.() || 0;
+      const bt = b.data().createdAt?.toMillis?.() || 0;
+      return bt-at;
+    });
+
+    docs.forEach(doc => {
+      const data = doc.data();
+
+      const item = document.createElement("div");
+      item.className = "item";
+
+      const img = document.createElement("img");
+      img.src = data.imageUrl || "";
+      img.alt = data.title || "Tattoo artwork";
+
+      const info = document.createElement("div");
+      info.className = "item-info";
+
+      const name = document.createElement("strong");
+      name.textContent = data.title || "Untitled";
+
+      const category = document.createElement("p");
+      category.textContent = data.category || "";
+
+      const status = document.createElement("p");
+      status.textContent = data.published ? "Published" : "Not published";
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const publishBtn = document.createElement("button");
+      publishBtn.textContent = data.published ? "UNPUBLISH" : "PUBLISH";
+      publishBtn.addEventListener("click", async () => {
+        await db.collection("portfolio").doc(doc.id).update({
+          published: !data.published
+        });
+        loadPortfolio();
+      });
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "DELETE";
+      deleteBtn.className = "danger";
+      deleteBtn.addEventListener("click", async () => {
+        if(confirm("Remove this portfolio entry?")){
+          await db.collection("portfolio").doc(doc.id).delete();
+          loadPortfolio();
+        }
+      });
+
+      actions.append(publishBtn,deleteBtn);
+      info.append(name,category,status,actions);
+      item.append(img,info);
+      list.append(item);
+    });
+
+  }catch(error){
+    list.textContent = "Could not load portfolio: " + error.message;
+  }
+}
+</script>
+</body>
+</html>
