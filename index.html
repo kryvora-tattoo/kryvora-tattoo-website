@@ -9,521 +9,328 @@
 <meta name="description" content="KRYVORA Tattoo Studio. Not Just Ink. It's Your Identity. Personalized mobile tattoo services based in Makati City, Philippines.">
 
 <style>
-:root {
-  --black:#080808;
-  --dark:#111111;
-  --panel:#181818;
-  --red:#c51f35;
-  --white:#f5f2ef;
-  --gray:#aaa;
-}
+:root{--black:#080808;--dark:#111;--panel:#181818;--red:#c51f35;--white:#f5f2ef;--gray:#aaa}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  background:var(--black);
-  color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.65;
-}
+body{background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
 a{text-decoration:none;color:inherit}
 button,input,select,textarea{font:inherit}
 img{max-width:100%;display:block}
-
-header{
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(8,8,8,.96);
-  border-bottom:1px solid #292929;
-}
-.navbar{
-  max-width:1250px;
-  margin:auto;
-  padding:17px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.logo{
-  font-size:27px;
-  font-weight:900;
-  letter-spacing:4px;
-}
-.logo span{color:var(--red)}
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:27px;
-}
-.nav-links a{
-  font-size:11px;
-  letter-spacing:1.5px;
-  font-weight:bold;
-}
+header{position:sticky;top:0;z-index:100;background:rgba(8,8,8,.96);border-bottom:1px solid #292929}
+.navbar{max-width:1250px;margin:auto;padding:17px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:900;letter-spacing:4px}
+.logo span,.footer-logo span{color:var(--red)}
+.nav-links{display:flex;align-items:center;gap:27px}
+.nav-links a{font-size:11px;letter-spacing:1.5px;font-weight:bold}
 .nav-links a:hover{color:var(--red)}
-.nav-cta{
-  background:var(--red);
-  padding:11px 18px;
-}
-.menu-btn{
-  display:none;
-  background:none;
-  color:white;
-  border:0;
-  font-size:28px;
-  cursor:pointer;
-}
-.hero{
-  min-height:690px;
-  display:flex;
-  align-items:center;
-  padding:90px 9%;
-  background:
-  linear-gradient(90deg,#080808 0%,rgba(8,8,8,.9) 35%,rgba(8,8,8,.35) 100%),
-  url('https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1800&q=85') center/cover;
-}
+.nav-cta{background:var(--red);padding:11px 18px}
+.menu-btn{display:none;background:none;color:white;border:0;font-size:28px;cursor:pointer}
+.hero{min-height:690px;display:flex;align-items:center;padding:90px 9%;background:linear-gradient(90deg,#080808 0%,rgba(8,8,8,.9) 35%,rgba(8,8,8,.35) 100%),url('https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1800&q=85') center/cover}
 .hero-content{max-width:750px}
-.eyebrow{
-  color:var(--red);
-  font-size:12px;
-  letter-spacing:5px;
-  font-weight:bold;
-}
-.hero h1{
-  font-size:clamp(48px,8vw,96px);
-  line-height:1.03;
-  margin:22px 0;
-  font-weight:900;
-}
+.eyebrow{color:var(--red);font-size:12px;letter-spacing:5px;font-weight:bold}
+.hero h1{font-size:clamp(48px,8vw,96px);line-height:1.03;margin:22px 0;font-weight:900}
 .hero h1 span,.red{color:var(--red)}
-.hero p{
-  max-width:530px;
-  color:#ccc;
-  margin-bottom:30px;
-}
-.btn{
-  display:inline-block;
-  padding:14px 25px;
-  background:var(--red);
-  border:1px solid var(--red);
-  color:white;
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:2px;
-  cursor:pointer;
-  transition:.3s;
-}
-.btn:hover{
-  background:transparent;
-  color:var(--red);
-}
-.btn-outline{
-  background:transparent;
-  margin-left:10px;
-}
+.hero p{max-width:530px;color:#ccc;margin-bottom:30px}
+.btn{display:inline-block;padding:14px 25px;background:var(--red);border:1px solid var(--red);color:white;font-size:11px;font-weight:bold;letter-spacing:2px;cursor:pointer;transition:.3s}
+.btn:hover{background:transparent;color:var(--red)}
+.btn-outline{background:transparent;margin-left:10px}
 section{padding:90px 8%}
 .container{max-width:1200px;margin:auto}
-.section-heading{
-  text-align:center;
-  margin-bottom:45px;
-}
-.section-heading h2{
-  font-size:clamp(30px,5vw,43px);
-  margin:9px 0;
-}
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading h2{font-size:clamp(30px,5vw,43px);margin:9px 0}
 .section-heading p{color:var(--gray)}
-.about-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:55px;
-}
-.about-image{
-  width:100%;
-  height:460px;
-  object-fit:cover;
-}
-.about-text h2{
-  font-size:clamp(34px,5vw,48px);
-  line-height:1.15;
-  margin:15px 0;
-}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}
+.about-image{width:100%;height:460px;object-fit:cover}
+.about-text h2{font-size:clamp(34px,5vw,48px);line-height:1.15;margin:15px 0}
 .about-text p{color:var(--gray);margin-bottom:17px}
 .dark-section{background:#101010}
-.services-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-.service-card{
-  background:var(--panel);
-  padding:32px 27px;
-  border-bottom:3px solid var(--red);
-}
-.service-number{
-  color:var(--red);
-  font-size:30px;
-  font-weight:900;
-}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service-card{background:var(--panel);padding:32px 27px;border-bottom:3px solid var(--red)}
+.service-number{color:var(--red);font-size:30px;font-weight:900}
 .service-card h3{margin:12px 0}
 .service-card p{color:var(--gray);font-size:14px}
-.gallery-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:17px;
-}
-.gallery-card{
-  position:relative;
-  overflow:hidden;
-  background:#181818;
-}
-.gallery-card img{
-  width:100%;
-  height:330px;
-  object-fit:cover;
-  transition:transform .4s;
-}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.gallery-card{position:relative;overflow:hidden;background:#181818}
+.gallery-card img{width:100%;height:330px;object-fit:cover;transition:transform .4s}
 .gallery-card:hover img{transform:scale(1.06)}
-.gallery-caption{
-  padding:15px;
-  background:#171717;
-}
+.gallery-caption{padding:15px;background:#171717}
 .gallery-caption h3{font-size:15px}
 .gallery-caption p{font-size:12px;color:var(--gray)}
-.gallery-note{
-  text-align:center;
-  color:var(--gray);
-  font-size:12px;
-  margin-top:22px;
-}
+.gallery-note{text-align:center;color:var(--gray);font-size:12px;margin-top:22px}
 .booking-section{background:#101010}
-.booking-box{
-  max-width:760px;
-  margin:auto;
-  background:#181818;
-  padding:38px;
-}
-.booking-box>p{
-  color:var(--gray);
-  margin:10px 0 25px;
-}
-.booking-form{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-}
+.booking-box{max-width:760px;margin:auto;background:#181818;padding:38px}
+.booking-box>p{color:var(--gray);margin:10px 0 25px}
+.booking-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .field{display:flex;flex-direction:column;gap:7px}
 .field.full{grid-column:1/-1}
-.field label{
-  font-size:11px;
-  color:#ddd;
-  letter-spacing:1px;
-}
-.field input,.field select,.field textarea{
-  background:#090909;
-  color:white;
-  border:1px solid #383838;
-  padding:13px;
-  outline:none;
-  width:100%;
-}
-.field input:focus,.field select:focus,.field textarea:focus{
-  border-color:var(--red);
-}
+.field label{font-size:11px;color:#ddd;letter-spacing:1px}
+.field input,.field select,.field textarea{background:#090909;color:white;border:1px solid #383838;padding:13px;outline:none;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red)}
 .field textarea{min-height:115px;resize:vertical}
 .booking-form button{grid-column:1/-1;margin-top:8px}
-.booking-note{
-  font-size:11px;
-  color:#999;
-  margin-top:14px;
-}
+.booking-note{font-size:11px;color:#999;margin-top:14px}
 .location{text-align:center}
 .location h2{font-size:35px;margin:12px 0}
 .location p{color:var(--gray)}
 .location .btn{margin-top:22px}
-footer{
-  background:#050505;
-  border-top:1px solid #292929;
-  text-align:center;
-  padding:35px 6%;
-}
-.footer-logo{
-  font-weight:900;
-  letter-spacing:4px;
-  font-size:23px;
-}
-.footer-logo span{color:var(--red)}
+footer{background:#050505;border-top:1px solid #292929;text-align:center;padding:35px 6%}
+.footer-logo{font-weight:900;letter-spacing:4px;font-size:23px}
 footer p{color:#888;font-size:12px;margin-top:12px}
 .social-links{margin:15px 0;color:#ccc;font-size:12px}
 @media(max-width:800px){
-  .menu-btn{display:block}
-  .nav-links{
-    display:none;
-    position:absolute;
-    top:65px;
-    left:0;
-    width:100%;
-    background:#111;
-    padding:25px;
-    flex-direction:column;
-    gap:22px;
-  }
-  .nav-links.open{display:flex}
-  .hero{min-height:590px;padding:70px 7%}
-  .about-grid{grid-template-columns:1fr}
-  .about-image{height:320px}
-  .services-grid{grid-template-columns:1fr}
-  .gallery-grid{grid-template-columns:1fr 1fr}
-  .gallery-card img{height:230px}
-  section{padding:65px 6%}
+.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:65px;left:0;width:100%;background:#111;padding:25px;flex-direction:column;gap:22px}
+.nav-links.open{display:flex}
+.hero{min-height:590px;padding:70px 7%}
+.about-grid{grid-template-columns:1fr}
+.about-image{height:320px}
+.services-grid{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:1fr 1fr}
+.gallery-card img{height:230px}
+section{padding:65px 6%}
 }
 @media(max-width:480px){
-  .gallery-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .gallery-card img{height:190px}
-  .gallery-caption{padding:10px}
-  .gallery-caption h3{font-size:12px}
-  .booking-box{padding:22px}
-  .booking-form{grid-template-columns:1fr}
-  .field.full,.booking-form button{grid-column:1}
-  .btn{padding:13px 17px}
-  .btn-outline{margin:10px 0 0}
+.gallery-grid{grid-template-columns:1fr 1fr;gap:10px}
+.gallery-card img{height:190px}
+.gallery-caption{padding:10px}
+.gallery-caption h3{font-size:12px}
+.booking-box{padding:22px}
+.booking-form{grid-template-columns:1fr}
+.field.full,.booking-form button{grid-column:1}
+.btn{padding:13px 17px}
+.btn-outline{margin:10px 0 0}
 }
 </style>
 </head>
 
 <body>
-
 <header>
 <nav class="navbar">
-  <a href="#home" class="logo">KRYVORA<span>.</span></a>
-  <button class="menu-btn" aria-label="Open navigation"
-    onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
-  <div class="nav-links">
-    <a href="#home">HOME</a>
-    <a href="#about">ABOUT</a>
-    <a href="#services">SERVICES</a>
-    <a href="#portfolio">PORTFOLIO</a>
-    <a href="#booking" class="nav-cta">BOOK NOW</a>
-  </div>
+<a href="#home" class="logo">KRYVORA<span>.</span></a>
+<button class="menu-btn" aria-label="Open navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+<div class="nav-links">
+<a href="#home">HOME</a>
+<a href="#about">ABOUT</a>
+<a href="#services">SERVICES</a>
+<a href="#portfolio">PORTFOLIO</a>
+<a href="#booking" class="nav-cta">BOOK NOW</a>
+</div>
 </nav>
 </header>
 
 <main>
-
 <section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">THE ART OF IDENTITY</div>
-    <h1>NOT JUST INK.<br>IT'S YOUR <span>IDENTITY.</span></h1>
-    <p>
-      Your story. Your meaning. Your identity.
-      Transform your ideas into timeless tattoo art
-      created to represent who you are.
-    </p>
-    <a href="#booking" class="btn">BOOK AN APPOINTMENT</a>
-    <a href="#portfolio" class="btn btn-outline">EXPLORE OUR WORK</a>
-  </div>
+<div class="hero-content">
+<div class="eyebrow">THE ART OF IDENTITY</div>
+<h1>NOT JUST INK.<br>IT'S YOUR <span>IDENTITY.</span></h1>
+<p>Your story. Your meaning. Your identity. Transform your ideas into timeless tattoo art created to represent who you are.</p>
+<a href="#booking" class="btn">BOOK AN APPOINTMENT</a>
+<a href="#portfolio" class="btn btn-outline">EXPLORE OUR WORK</a>
+</div>
 </section>
 
 <section id="about">
 <div class="container about-grid">
-  <img class="about-image"
-    src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1000&q=85"
-    alt="Tattoo artwork">
-  <div class="about-text">
-    <div class="eyebrow">ABOUT KRYVORA</div>
-    <h2>ART THAT DEFINES <span class="red">YOU.</span></h2>
-    <p>
-      KRYVORA Tattoo Studio is built on one belief:
-      a tattoo is more than ink on skin. It represents
-      stories, memories, beliefs, and individuality.
-    </p>
-    <p>
-      Every design begins with your idea. We aim to
-      create personalized tattoo artwork with attention
-      to detail, creativity, and professional care.
-    </p>
-    <a href="#booking" class="btn">START YOUR STORY</a>
-  </div>
+<img class="about-image" src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1000&q=85" alt="Tattoo artwork">
+<div class="about-text">
+<div class="eyebrow">ABOUT KRYVORA</div>
+<h2>ART THAT DEFINES <span class="red">YOU.</span></h2>
+<p>KRYVORA Tattoo Studio is built on one belief: a tattoo is more than ink on skin. It represents stories, memories, beliefs, and individuality.</p>
+<p>Every design begins with your idea. We aim to create personalized tattoo artwork with attention to detail, creativity, and professional care.</p>
+<a href="#booking" class="btn">START YOUR STORY</a>
+</div>
 </div>
 </section>
 
 <section class="dark-section" id="services">
 <div class="container">
-  <div class="section-heading">
-    <div class="eyebrow">WHAT WE CREATE</div>
-    <h2>OUR SERVICES</h2>
-    <p>Personalized tattoo art made to express your identity.</p>
-  </div>
-
-  <div class="services-grid">
-    <article class="service-card">
-      <div class="service-number">01</div>
-      <h3>Custom Tattoos</h3>
-      <p>Personalized tattoo concepts inspired by your ideas and story.</p>
-    </article>
-    <article class="service-card">
-      <div class="service-number">02</div>
-      <h3>Black & Grey</h3>
-      <p>Expressive shading, contrast, and detailed black and grey artwork.</p>
-    </article>
-    <article class="service-card">
-      <div class="service-number">03</div>
-      <h3>Fine Line & Lettering</h3>
-      <p>Minimalist designs, meaningful words, and clean linework.</p>
-    </article>
-    <article class="service-card">
-      <div class="service-number">04</div>
-      <h3>Traditional Styles</h3>
-      <p>Bold tattoo concepts inspired by timeless tattoo traditions.</p>
-    </article>
-    <article class="service-card">
-      <div class="service-number">05</div>
-      <h3>Cover-up Concepts</h3>
-      <p>Design consultations for transforming existing tattoo artwork.</p>
-    </article>
-    <article class="service-card">
-      <div class="service-number">06</div>
-      <h3>Personal Consultations</h3>
-      <p>Discuss your concept, placement, sizing, and appointment details.</p>
-    </article>
-  </div>
+<div class="section-heading">
+<div class="eyebrow">WHAT WE CREATE</div>
+<h2>OUR SERVICES</h2>
+<p>Personalized tattoo art made to express your identity.</p>
+</div>
+<div class="services-grid">
+<article class="service-card"><div class="service-number">01</div><h3>Custom Tattoos</h3><p>Personalized tattoo concepts inspired by your ideas and story.</p></article>
+<article class="service-card"><div class="service-number">02</div><h3>Black & Grey</h3><p>Expressive shading, contrast, and detailed black and grey artwork.</p></article>
+<article class="service-card"><div class="service-number">03</div><h3>Fine Line & Lettering</h3><p>Minimalist designs, meaningful words, and clean linework.</p></article>
+<article class="service-card"><div class="service-number">04</div><h3>Traditional Styles</h3><p>Bold tattoo concepts inspired by timeless tattoo traditions.</p></article>
+<article class="service-card"><div class="service-number">05</div><h3>Cover-up Concepts</h3><p>Design consultations for transforming existing tattoo artwork.</p></article>
+<article class="service-card"><div class="service-number">06</div><h3>Personal Consultations</h3><p>Discuss your concept, placement, sizing, and appointment details.</p></article>
+</div>
 </div>
 </section>
 
 <section id="portfolio">
 <div class="container">
-  <div class="section-heading">
-    <div class="eyebrow">THE ART SPEAKS</div>
-    <h2>OUR PORTFOLIO</h2>
-    <p>Explore tattoo artwork and creative inspiration.</p>
-  </div>
-
-  <div class="gallery-grid">
-    <article class="gallery-card">
-      <img src="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=700&q=85" alt="Tattoo artwork sample 1">
-      <div class="gallery-caption"><h3>Blackwork</h3><p>Tattoo inspiration</p></div>
-    </article>
-    <article class="gallery-card">
-      <img src="https://images.unsplash.com/photo-1590246814883-57c511e6c2c4?auto=format&fit=crop&w=700&q=85" alt="Tattoo artwork sample 2">
-      <div class="gallery-caption"><h3>Detailed Art</h3><p>Tattoo inspiration</p></div>
-    </article>
-    <article class="gallery-card">
-      <img src="https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=700&q=85" alt="Tattoo artwork sample 3">
-      <div class="gallery-caption"><h3>Custom Style</h3><p>Tattoo inspiration</p></div>
-    </article>
-    <article class="gallery-card">
-      <img src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=700&q=85" alt="Tattoo artwork sample 4">
-      <div class="gallery-caption"><h3>Fine Details</h3><p>Tattoo inspiration</p></div>
-    </article>
-    <article class="gallery-card">
-      <img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=700&q=85" alt="Tattoo artwork sample 5">
-      <div class="gallery-caption"><h3>Artistic Expression</h3><p>Tattoo inspiration</p></div>
-    </article>
-    <article class="gallery-card">
-      <img src="https://images.unsplash.com/photo-1562962230-16e4623d36e6?auto=format&fit=crop&w=700&q=85" alt="Tattoo artwork sample 6">
-      <div class="gallery-caption"><h3>Personal Art</h3><p>Tattoo inspiration</p></div>
-    </article>
-  </div>
-
-  <p class="gallery-note">
-    These are temporary inspiration images, not verified KRYVORA client work.
-    Actual portfolio photos will be added with your approval.
-  </p>
+<div class="section-heading">
+<div class="eyebrow">THE ART SPEAKS</div>
+<h2>OUR PORTFOLIO</h2>
+<p>Actual tattoo artwork shared by KRYVORA.</p>
+</div>
+<div class="gallery-grid" id="livePortfolio">
+<p class="gallery-note">Loading KRYVORA artwork...</p>
+</div>
+<p class="gallery-note" id="portfolioStatus"></p>
 </div>
 </section>
 
 <section class="booking-section" id="booking">
 <div class="container">
-  <div class="section-heading">
-    <div class="eyebrow">YOUR STORY STARTS HERE</div>
-    <h2>REQUEST AN APPOINTMENT</h2>
-    <p>Tell us about your tattoo idea. We'll get back to you.</p>
-  </div>
-
-  <div class="booking-box">
-    <h3>BOOK WITH KRYVORA</h3>
-    <p>Complete the details below to prepare your appointment request.</p>
-
-    <form class="booking-form" id="bookingForm">
-      <div class="field">
-        <label for="name">FULL NAME *</label>
-        <input id="name" name="name" required placeholder="Your name">
-      </div>
-      <div class="field">
-        <label for="phone">CONTACT NUMBER *</label>
-        <input id="phone" name="phone" required type="tel" placeholder="09XXXXXXXXX">
-      </div>
-      <div class="field">
-        <label for="style">TATTOO STYLE</label>
-        <select id="style" name="style">
-          <option>Custom Tattoo</option>
-          <option>Black & Grey</option>
-          <option>Fine Line</option>
-          <option>Lettering</option>
-          <option>Traditional</option>
-          <option>Cover-up Consultation</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="date">PREFERRED DATE</label>
-        <input id="date" name="date" type="date">
-      </div>
-      <div class="field full">
-        <label for="placement">TATTOO PLACEMENT</label>
-        <input id="placement" name="placement" placeholder="Example: Forearm, shoulder, back">
-      </div>
-      <div class="field full">
-        <label for="details">DESCRIBE YOUR TATTOO IDEA *</label>
-        <textarea id="details" name="details" required placeholder="Describe your design, size, and concept..."></textarea>
-      </div>
-      <button class="btn" type="submit">SEND APPOINTMENT REQUEST</button>
-    </form>
-    <p class="booking-note">
-      Appointments are by request and subject to confirmation.
-      Sending a request does not guarantee a confirmed booking.
-    </p>
-  </div>
+<div class="section-heading">
+<div class="eyebrow">YOUR STORY STARTS HERE</div>
+<h2>REQUEST AN APPOINTMENT</h2>
+<p>Tell us about your tattoo idea. We'll get back to you.</p>
+</div>
+<div class="booking-box">
+<h3>BOOK WITH KRYVORA</h3>
+<p>Complete the details below to prepare your appointment request.</p>
+<form class="booking-form" id="bookingForm">
+<div class="field"><label for="name">FULL NAME *</label><input id="name" name="name" required placeholder="Your name"></div>
+<div class="field"><label for="phone">CONTACT NUMBER *</label><input id="phone" name="phone" required type="tel" placeholder="09XXXXXXXXX"></div>
+<div class="field"><label for="style">TATTOO STYLE</label>
+<select id="style" name="style">
+<option>Custom Tattoo</option><option>Black & Grey</option><option>Fine Line</option><option>Lettering</option><option>Traditional</option><option>Cover-up Consultation</option><option>Other</option>
+</select></div>
+<div class="field"><label for="date">PREFERRED DATE</label><input id="date" name="date" type="date"></div>
+<div class="field full"><label for="placement">TATTOO PLACEMENT</label><input id="placement" name="placement" placeholder="Example: Forearm, shoulder, back"></div>
+<div class="field full"><label for="details">DESCRIBE YOUR TATTOO IDEA *</label><textarea id="details" name="details" required placeholder="Describe your design, size, and concept..."></textarea></div>
+<button class="btn" type="submit">SEND APPOINTMENT REQUEST</button>
+</form>
+<p class="booking-note">Appointments are by request and subject to confirmation. Sending a request does not guarantee a confirmed booking.</p>
+</div>
 </div>
 </section>
 
 <section class="location">
 <div class="container">
-  <div class="eyebrow">WHERE WE ARE BASED</div>
-  <h2>MAKATI CITY, <span class="red">PHILIPPINES.</span></h2>
-  <p>Mobile / Home-service tattoo appointments by request.</p>
-  <p>Exact appointment location and details will be coordinated after inquiry.</p>
-  <a href="#booking" class="btn">CONTACT KRYVORA</a>
+<div class="eyebrow">WHERE WE ARE BASED</div>
+<h2>MAKATI CITY, <span class="red">PHILIPPINES.</span></h2>
+<p>Mobile / Home-service tattoo appointments by request.</p>
+<p>Exact appointment location and details will be coordinated after inquiry.</p>
+<a href="#booking" class="btn">CONTACT KRYVORA</a>
 </div>
 </section>
-
 </main>
 
 <footer>
-  <div class="footer-logo">KRYVORA<span>.</span></div>
-  <div class="social-links">THE ART OF IDENTITY</div>
-  <p>Not Just Ink. It's Your Identity.</p>
-  <p>© <span id="year"></span> KRYVORA Tattoo Studio. All rights reserved.</p>
-  <p>Based in Makati City, Philippines.</p>
+<div class="footer-logo">KRYVORA<span>.</span></div>
+<div class="social-links">THE ART OF IDENTITY</div>
+<p>Not Just Ink. It's Your Identity.</p>
+<p>© <span id="year"></span> KRYVORA Tattoo Studio. All rights reserved.</p>
+<p>Based in Makati City, Philippines.</p>
 </footer>
 
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
-// IMPORTANT: Replace this with your WhatsApp number.
-// Philippine format: 63 followed by your number, without + or spaces.
-const WHATSAPP_NUMBER = "63XXXXXXXXXX";
+// KRYVORA FIREBASE CONNECTION
+const firebaseConfig = {
+  apiKey: "AIzaSyAwqljXHcczO7MNoTEBALOMUJbXtcWZhg8",
+  authDomain: "kryvora-bdf56.firebaseapp.com",
+  projectId: "kryvora-bdf56",
+  storageBucket: "kryvora-bdf56.firebasestorage.app",
+  messagingSenderId: "747516081612",
+  appId: "1:747516081612:web:0fc319a4d22ded48ab1969"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+const db = firebase.firestore();
+
+// LOAD PUBLISHED PORTFOLIO PHOTOS
+async function loadPortfolio() {
+  const gallery = document.getElementById("livePortfolio");
+  const status = document.getElementById("portfolioStatus");
+
+  try {
+    const snapshot = await db.collection("portfolio")
+      .where("published", "==", true)
+      .get();
+
+    gallery.replaceChildren();
+
+    if (snapshot.empty) {
+      const message = document.createElement("p");
+      message.className = "gallery-note";
+      message.textContent = "New KRYVORA artwork will be featured here soon.";
+      gallery.appendChild(message);
+      return;
+    }
+
+    snapshot.forEach(doc => {
+      const item = doc.data();
+
+      if (!item.imageUrl) return;
+
+      const article = document.createElement("article");
+      article.className = "gallery-card";
+
+      const img = document.createElement("img");
+      img.src = item.imageUrl;
+      img.alt = item.title || "KRYVORA tattoo artwork";
+      img.loading = "lazy";
+
+      const caption = document.createElement("div");
+      caption.className = "gallery-caption";
+
+      const title = document.createElement("h3");
+      title.textContent = item.title || "KRYVORA Artwork";
+
+      const category = document.createElement("p");
+      category.textContent = item.category || "Tattoo Art";
+
+      caption.appendChild(title);
+      caption.appendChild(category);
+
+      if (item.meaning) {
+        const meaning = document.createElement("p");
+        meaning.textContent = item.meaning;
+        caption.appendChild(meaning);
+      }
+
+      article.appendChild(img);
+      article.appendChild(caption);
+      gallery.appendChild(article);
+    });
+
+    if (!gallery.children.length) {
+      const message = document.createElement("p");
+      message.className = "gallery-note";
+      message.textContent = "New KRYVORA artwork will be featured here soon.";
+      gallery.appendChild(message);
+    }
+
+  } catch (error) {
+    console.error("Portfolio loading error:", error);
+    gallery.replaceChildren();
+    const message = document.createElement("p");
+    message.className = "gallery-note";
+    message.textContent = "Portfolio is temporarily unavailable. Please check again later.";
+    gallery.appendChild(message);
+    status.textContent = "";
+  }
+}
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-document.querySelectorAll(".nav-links a").forEach(link=>{
-  link.addEventListener("click",()=>{
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
     document.querySelector(".nav-links").classList.remove("open");
   });
 });
 
-document.getElementById("bookingForm").addEventListener("submit",function(event){
+loadPortfolio();
+
+// WHATSAPP BOOKING
+const WHATSAPP_NUMBER = "63XXXXXXXXXX";
+
+document.getElementById("bookingForm").addEventListener("submit", function(event) {
   event.preventDefault();
 
-  if(WHATSAPP_NUMBER === "63XXXXXXXXXX"){
+  if (WHATSAPP_NUMBER === "63XXXXXXXXXX") {
     alert("The booking form is ready. The studio WhatsApp number still needs to be configured.");
     return;
   }
@@ -542,9 +349,8 @@ Tattoo Idea: ${data.get("details")}
 I understand that this is a request and the appointment is subject to confirmation.`;
 
   const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
-  window.open(url,"_blank");
+  window.open(url, "_blank");
 });
 </script>
-
 </body>
 </html>
